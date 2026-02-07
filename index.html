@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🌹</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:#fff;
+  overflow:hidden;
+  transition:0.8s;
+}
+
+/* Floating Roses */
+.roses{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.rose{
+  position:absolute;
+  bottom:-20px;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Pages */
+.page{
+  display:none;
+  width:90%;
+  max-width:460px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(14px);
+  padding:40px;
+  border-radius:24px;
+  text-align:center;
+  animation:fade 0.5s ease;
+}
+@keyframes fade{from{opacity:0;transform:scale(0.95)}}
+
+.page.active{display:block;}
+
+h1{margin-bottom:14px;}
+p{margin-bottom:14px;font-size:16px;}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+#yes{background:#fff;color:#ff4d6d;font-weight:bold;}
+#no{background:#ff1e4d;color:#fff;position:absolute;}
+
+.buttons{position:relative;height:120px;}
+
+.gif{
+  width:160px;
+  height:160px;
+  border-radius:14px;
+  border:2px solid white;
+  margin-top:14px;
+}
+
+/* Progress dots */
+.progress{
+  position:fixed;
+  bottom:20px;
+  display:flex;
+  gap:8px;
+}
+.dot{
+  width:8px;
+  height:8px;
+  background:rgba(255,255,255,0.4);
+  border-radius:50%;
+}
+.dot.active{background:white;}
+</style>
+</head>
+
+<body>
+
+<div class="roses" id="roses"></div>
+
+<div class="progress" id="progress"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>🌹 Happy Rose Day 🌹</h1>
+  <p class="type">Hi <b>Bhavisha</b> 😊</p>
+  <p class="type">This is just a small digital rose…  
+  sent with good vibes only.</p>
+
+  <div class="buttons">
+    <button id="yes">Accept 🌹</button>
+    <button id="no">Ignore 😅</button>
+  </div>
+
+  <img class="gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>This Online rose for you 🌹</h1>
+  <p class="type">🌸 No expectations</p>
+  <p class="type">🌸 No pressure</p>
+  <p class="type">🌸 Just a moment to smile 😊</p>
+
+  <img class="gif" src="https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif">
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Just being honest 🙂</h1>
+  <p class="type">This isn’t about convincing you  
+  or expecting anything in return.</p>
+  <p class="type">It’s simply a friendly gesture —  
+  because good vibes are meant to be shared 🌹</p>
+
+  <button onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>A random thought 😄</h1>
+  <p id="compliment"></p>
+
+  <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page" id="page5" style="background:black;">
+  <h1>That’s all 🌙</h1>
+  <p class="type">No reply needed.</p>
+  <p class="type">Just wishing you a happy Rose Day 🌹</p>
+  <p class="type">Hope this made you smile, Bhavisha 😊</p>
+
+  <img class="gif" src="https://media.giphy.com/media/3ohzdIuqJoo8QdKlnW/giphy.gif">
+</div>
+
+<script>
+/* Floating roses */
+const roses=document.getElementById("roses");
+setInterval(()=>{
+  const r=document.createElement("div");
+  r.className="rose";
+  r.innerHTML="🌹";
+  r.style.left=Math.random()*100+"vw";
+  roses.appendChild(r);
+  setTimeout(()=>r.remove(),6000);
+},400);
+
+/* Progress dots */
+const total=5;
+const progre
